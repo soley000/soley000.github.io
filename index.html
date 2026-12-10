@@ -339,6 +339,7 @@ const ICON={
  house:'<path d="M5 22L24 6l19 16"/><path d="M10 18v24h28V18"/><path d="M20 42V30h8v12"/>',
  rank:'<path d="M5 9h5M5 21h5M5 33h5"/><path d="M15 9h27M15 21h13M15 33h7"/><path d="M29 41h16M31 41v-7a6 6 0 0 1 12 0v7M37 25.5v2.5M35 44.5a2 2 0 0 0 4 0"/>',
  chat:'<path d="M6 10a4 4 0 0 1 4-4h28a4 4 0 0 1 4 4v20a4 4 0 0 1-4 4H20l-9 8v-8h-1a4 4 0 0 1-4-4z"/><path d="M26 11l-7 10h6l-2 9 8-11h-6z"/>',
+ book:'<path d="M24 23c-5-3-13-3-20-1v18c7-2 15-2 20 1 5-3 13-3 20-1V22c-7-2-15-2-20 1zM24 23v18"/><path d="M18 15a6 6 0 0 1 12 0M24 4v3M14 8l2 2M34 8l-2 2"/>',
  bike:'<circle cx="11" cy="31" r="7"/><circle cx="37" cy="31" r="7"/><path d="M11 31L19 17h13M19 17l5 14h-13M24 31L32 17M32 17l5 14M29 11h5l-2 6M16 13h7"/>'
 };
 
@@ -501,6 +502,16 @@ const projects=[
    problem:"Chaque soir, l'exploitant reçoit la liste des bornes à inspecter, sans savoir pourquoi une borne y figure, sans voir les alertes hors liste, et sans pouvoir vérifier les chiffres sans écrire de SQL.",
    approach:"Vue des données « au soir courant », sans fuite, construite avec dbt et DuckDB ; 12 outils typés avec garde-fous plutôt qu'un SQL libre ; 62 questions figées avec leurs réponses avant d'écrire l'agent ; comparaison à deux références selon une règle de décision fixée à l'avance ; puis une page FastAPI dans Docker, avec réponses préparées, fournisseur de repli et surveillance.",
    result:"Sur le jeu de test, 95 % de réponses justes contre 84 % pour le même LLM qui écrit son SQL, 100 % sur les questions chiffrées et aucun chiffre non étayé. Le gain n'est pas prouvé statistiquement sur 31 questions et l'agent demande trop rarement une précision : les deux sont documentés. Le service est en ligne."}},
+ {id:"jeuneactif",icon:"book",stat:"67.9",domains:["genai"],kind:"personal",path:"genai-llm/mode-d-emploi-rag",demo:"https://jeune-actif-mode-d-emploi.streamlit.app",
+  skills:["Python","RAG","LLMs","Embeddings","Hybrid Search","Qdrant","LLM Evaluation","LLM-as-a-Judge","Pydantic","FastAPI","Streamlit","CI/CD"],
+  en:{title:"Jeune Actif, mode d'emploi: Cited Answers on Young Workers' Rights",statL:"Cited answers on work rights",desc:"Retrieval-augmented assistant that answers young employees', apprentices' and interns' questions on their rights in France and Gabon, citing the official texts: hybrid search filtered by country, honest referrals and refusals, a frozen evaluation set, an LLM judge checked by hand, and a live demo.",
+   problem:"Young workers struggle to find which rule applies to them. A general chatbot answers fluently, but without sources, and can apply the rules of the wrong country.",
+   approach:"Indexed 2,922 Service-Public.gouv.fr sheets and the Gabon Labour Code (34,680 passages), combined keyword search (BM25) and multilingual embeddings (Qdrant) with rank fusion and a country filter inside both searches, and made the LLM answer with mandatory citations or refer. A decision rule and a 70-question set (dev and test) were fixed before any measurement, and the test set was opened once.",
+   result:"On the test set, the right sheet is found in the top 5 passages for 67.9 % of questions, against 50 % for keyword search (+17.9 points, confidence interval above 0). Key facts are present in 74 % of answers, against 52 %, and no answer used the other country's rules. Only 2 of the 5 criteria are met (unsupported claims 4.7 %, correct behaviour 76 %, latency): the tool is published as a demonstrator, with its limits documented. The service is live."},
+  fr:{title:"Jeune Actif, mode d'emploi : des réponses sourcées sur les droits des jeunes actifs",statL:"Réponses sourcées sur le droit du travail",desc:"Assistant RAG qui répond aux questions des jeunes salariés, apprentis et stagiaires sur leurs droits en France et au Gabon, en citant les textes officiels : recherche hybride filtrée par pays, renvois et refus honnêtes, jeu d'évaluation figé, LLM juge vérifié à la main, et démo en ligne.",
+   problem:"Les jeunes actifs peinent à savoir quelle règle s'applique à eux. Un chatbot généraliste répond avec aisance, mais sans source, et peut appliquer la règle du mauvais pays.",
+   approach:"2 922 fiches de Service-Public.gouv.fr et le Code du travail du Gabon (34 680 passages) indexés ; recherche par mots-clés (BM25) et par le sens (embeddings multilingues, Qdrant) fusionnées par rang, avec le filtre pays dans les deux recherches ; réponses du LLM avec citations obligatoires, ou renvoi. Règle de décision et jeu de 70 questions (dev et test) fixés avant toute mesure, test ouvert une seule fois.",
+   result:"Sur le jeu de test, la bonne fiche est dans les 5 premiers passages pour 67,9 % des questions, contre 50 % pour la recherche par mots-clés (+17,9 points, intervalle de confiance au-dessus de 0). Les faits clés sont présents dans 74 % des réponses contre 52 %, et aucune réponse n'applique la règle de l'autre pays. Seuls 2 critères sur 5 sont atteints (affirmations non appuyées 4,7 %, bons comportements 76 %, latence) : l'outil est publié comme démonstrateur, avec ses limites documentées. Le service est en ligne."}},
  {id:"ida",icon:"table",stat:"Multi",domains:["de"],kind:"industrial",path:"supporting/industrial-data-automation",
   skills:["Data Quality","Data Transformation","Data Pipelines","ETL"],
   en:{title:"Industrial Data Automation",statL:"Data standardization",desc:"Multi-country commercial data panels standardized and automated, with quality checks before database integration.",
@@ -556,7 +567,7 @@ const groups=[
  ["g_de",["Data Pipelines","ETL","Data Quality","Data Transformation","Data Modeling","Data Anonymization","dbt","DuckDB"]],
  ["g_ml",["scikit-learn","Supervised Learning","Feature Engineering","Time Series","Cross-Validation","Model Evaluation","Model Deployment","MLflow","MLOps","Monitoring"]],
  ["g_cv",["PyTorch","OpenCV","YOLO","DETR","OWL-ViT","Object Detection","Transformers","Vision-Language Models","Video Quality Metrics","Multimodal AI"]],
- ["g_gen",["LLMs","AI Agents","Tool Calling","LLM Evaluation","World Models","Prompt Engineering","Hallucination Detection","Benchmarking"]],
+ ["g_gen",["LLMs","RAG","Embeddings","Hybrid Search","Qdrant","AI Agents","Tool Calling","LLM Evaluation","LLM-as-a-Judge","World Models","Prompt Engineering","Hallucination Detection","Benchmarking"]],
  ["g_cloud",["GCP","Docker","FastAPI","CI/CD","Streamlit","Git","Data Visualization","Agile / Scrum"]]
 ];
 // any skill cited in a project but missing from the groups is added automatically
